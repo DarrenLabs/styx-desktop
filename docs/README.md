@@ -1,12 +1,12 @@
-# iDroid Documentation
+# Styx Desktop Documentation
 
-Developer and technical documentation for iDroid.
+Developer and technical documentation for Styx Desktop, Darren Labs' native macOS on Android.
 
 ## Documents
 
 - [Architecture & layout](architecture.md) — how `ikernel`, the Android app, firmware
   preparation (`fwprep`), and the panel/audio links work, plus the full repository layout.
-- [Layered architecture](layers.md) — the layers that let iDroid run on hosts other than
+- [Layered architecture](layers.md) — the layers that let the engine run on hosts other than
   Android (substrate, `ikernel` core, device model, host links, host backend), what is
   replaceable in each, and the contracts between them:
   [substrate](contracts/substrate.md) (what `ikernel` requires of Linux),
@@ -27,11 +27,12 @@ Developer and technical documentation for iDroid.
 
 ## Top-level project files
 
-- [README.md](../README.md) — user-facing overview, demo, requirements, and quick start.
+- [README.md](../README.md) — user-facing overview, requirements, and quick start.
+- [first-boot-claude-code.md](first-boot-claude-code.md) — the automated Claude Code + Styx Router first boot.
 - [AGENTS.md](../AGENTS.md) — concise entry point and progressive-disclosure guide for
   coding agents.
 - [KNOWN-ISSUES.md](../KNOWN-ISSUES.md) — known user-facing issues, device requirements, and
   GPU support status.
 - [CONTRIBUTING.md](../CONTRIBUTING.md) — license headers, DCO sign-off, and clean-room
   rules.
-- [TRADEMARKS.md](../TRADEMARKS.md) — rules for using the iDroid name and logo.
+- [TRADEMARKS.md](../TRADEMARKS.md) — rules for using the upstream iDroid name and logo.

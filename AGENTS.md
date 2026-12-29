@@ -1,11 +1,11 @@
 # AGENTS.md
 
-Guidance for coding agents working in the iDroid repository. Read this file first; load the
+Guidance for coding agents working in the Styx Desktop repository (Darren Labs; based on tiann/iDroid, upstream remote kept for daily comparison). Read this file first; load the
 deeper references under `docs/` and `gpu/` only when your task touches those areas.
 
 ## Project overview
 
-iDroid runs the user space of an unmodified iOS firmware (`iOS 27.2.1` / `24B156` for
+Styx Desktop runs the user space of unmodified Apple firmware, focused on macOS; the engine also runs iOS firmware (`iOS 27.2.1` / `24B156` for
 `iPhone14,7`) natively on arm64 Android inside an ordinary app, without root or CPU
 emulation:
 
@@ -76,14 +76,13 @@ emulation:
 | `kernel/` | `ikernel` (C++20 static arm64 binary): traps, BSD, Mach/IPC/MIG, VM, IOKit, IOSurface, host links; `kernel/gen/` holds generated tables |
 | `app/` | Android app (`dev.darrenlabs.styxdesktop`, plain Java + JNI, no Gradle): setup guide, boot, screen/display relay, touch, audio, IPA installer |
 | `gpu/` | Hardware rendering: `gpu-host`, patches to `reims-vgpu`/`metal2vulkan`, iOS Metal bundle compat stubs, device records, GPU tests & perf scripts |
-| `guest/` | iDroid code running inside iOS (arm64e, iOS SDK): AirDrop to Quick Share (`guest/airdrop/`), HEVC encoder for screen mirroring (`guest/airplay/`), speaker audio and haptics plugin (`guest/audio/`), Camera2 capture provider (`guest/camera/`), mobile signal in the status bar (`guest/cellular/`), clipboard helper (`guest/clipboard/`), IPv4 DNS bridge (`guest/dns/`), GameController HID feedback plugin (`guest/gamepad/`), IPA installer daemon (`guest/installer/`), location daemon (`guest/location/`), Maps widget snapshot adapter (`guest/maps/`), Core Motion from host sensors (`guest/panel/`), IPA share sheet and Android Files provider (`guest/share/`) |
+| `guest/` | Guest code running inside the Apple system (arm64e, iOS SDK): AirDrop to Quick Share (`guest/airdrop/`), HEVC encoder for screen mirroring (`guest/airplay/`), speaker audio and haptics plugin (`guest/audio/`), Camera2 capture provider (`guest/camera/`), mobile signal in the status bar (`guest/cellular/`), clipboard helper (`guest/clipboard/`), IPv4 DNS bridge (`guest/dns/`), GameController HID feedback plugin (`guest/gamepad/`), IPA installer daemon (`guest/installer/`), location daemon (`guest/location/`), Maps widget snapshot adapter (`guest/maps/`), Core Motion from host sensors (`guest/panel/`), IPA share sheet and Android Files provider (`guest/share/`) |
 | `tools/fwprep/` | Firmware preparation tool (Go + cgo LZFSE), built for both Android and host |
 | `tools/` | `panel.py` (panel/audio client), `display-relay.c`, `gen_logo.py`, `gen_*_names.py` |
 | `fw/` | Firmware analysis (`isa_census.py`) |
 | `scripts/` | Build, deploy, boot, test, and symbolication scripts (`device.sh` defines `IDROID_TARGET`) |
 | `tests/` | `tests/guest/` (arm64e iOS self-checking tests), `tests/abi/` (programs run on both XNU and ikernel, whose records must agree) and `tests/host/` (ikernel unit tests on device) |
 | `docs/` | Developer documentation (`architecture.md`, `building.md`, `development.md`, `gpu/`) |
-| `site/` | Project website ([idroid.run](https://idroid.run/)), built by `scripts/build-site.py` (English and `/zh/`, some pages in Russian from `site/_lang/ru.txt`, download page and release notes from GitHub's releases) |
 | `spikes/` | Host capability probes (`p0probe.c`) and Camera2 stream smoke test (`camera/`) |
 | `work/`, `build/` | Git-ignored working files (firmware, rootfs, `work/src/` reference repos) and build outputs |
 
@@ -109,7 +108,6 @@ scripts/build-location.sh           # location daemon -> build/guest-location
 scripts/build-cellular.sh           # mobile signal in the status bar -> build/guest-cellular
 scripts/build-apk.sh                # Android APK -> build/apk/styx-desktop.apk
 scripts/build-guest.sh              # tests/guest -> build/guest (needs iOS SDK)
-scripts/build-site.py               # idroid.run -> build/site (python3 -m http.server -d build/site)
 
 # Test & debug
 scripts/test-guest.sh [test...]     # self-checking guest + host tests

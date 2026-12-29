@@ -5,8 +5,8 @@ something new about one, add it with your logs to the issue named.
 
 ## Bluetooth stays off in macOS
 
-iDroid does not start its Bluetooth bridge for macOS. Granting Nearby devices access on
-Android won't turn on Bluetooth in macOS ([#1453](https://github.com/tiann/iDroid/issues/1453#issuecomment-7873171247)).
+Styx Desktop does not start its Bluetooth bridge for macOS. Granting Nearby devices access on
+Android won't turn on Bluetooth in macOS .
 
 The Bluetooth bridge is available to iPhone guests outside Safe Mode on Android 12
 or later with Bluetooth LE. To pair headphones, put them in pairing mode. In iOS,
@@ -15,28 +15,28 @@ when Android asks.
 
 ## Wi-Fi shows “Android Wi-Fi” or nearby networks are missing
 
-iDroid shares Android's Wi-Fi state with iOS ([#235](https://github.com/tiann/iDroid/pull/235)).
-If you see “Android Wi-Fi” instead of the network name, check that iDroid has precise
+Styx Desktop shares Android's Wi-Fi state with iOS .
+If you see “Android Wi-Fi” instead of the network name, check that Styx Desktop has precise
 location access in Android Settings. With only approximate location access, Android
 can hide the network name and scan results.
 If macOS shows only the connected network even with permission granted, see
-[#3806](https://github.com/tiann/iDroid/issues/3806).
+upstream issue #3806.
 
 ## Camera closes on v0.10
 
 If `ikernel.previous.log` shows `cameracaptured` stopping on
 `-[RgfxRenderCommandEncoder setAlphaTestReferenceValue:]: unrecognized selector`
-([#3579](https://github.com/tiann/iDroid/issues/3579)), update to
-[v0.11.0](https://github.com/tiann/iDroid/releases/tag/v0.11.0) or later.
-The Metal driver now handles that call ([#2962](https://github.com/tiann/iDroid/pull/2962)).
-If the whole screen freezes, share logs before restarting iDroid and say whether it
+, update to
+[v0.11.0](https://github.com/DarthSandD/styx-desktop/releases/tag/v0.11.0) or later.
+The Metal driver now handles that call .
+If the whole screen freezes, share logs before restarting Styx Desktop and say whether it
 happened when opening Camera, switching lenses or changing modes.
 
 ## Apple Account sign-in fails
 
 Signing in to an Apple Account can stop with a "Verification Failed" alert, before the password is
 entered or after it. It is reported on several phones and has no fix yet:
-[#2377](https://github.com/tiann/iDroid/issues/2377) holds what has been traced so far, and #4849
+upstream issue #2377 holds what has been traced so far, and #4849
 and #4851 report the same alert. `akd`, the daemon behind it, writes its reason to
 iOS's unified log, which the shared logs do not carry; to capture that log, see
 [Capturing a system daemon's unified log](docs/development.md#capturing-a-system-daemons-unified-log-akd-authkit).
@@ -46,7 +46,7 @@ tokens and serials from anything you post.
 ## First boot stuck (v0.1)
 
 On v0.1, a boot that stays on the Apple logo or "Starting iOS for the first time" has three known
-causes, all fixed in [v0.2](https://github.com/tiann/iDroid/releases/tag/v0.2):
+causes, all fixed in [v0.2](https://github.com/DarthSandD/styx-desktop/releases/tag/v0.2):
 
 - on Adreno GPUs, backboardd aborted with `Metal failed to build render pipeline` (`luma_boost_lph`,
   which needs `VK_EXT_attachment_feedback_loop_layout`): #2;
@@ -58,7 +58,7 @@ firmware again: a system v0.1 prepared does not get the fixes.
 
 ## Fixed in v0.5
 
-Seen on v0.4 and fixed in [v0.5](https://github.com/tiann/iDroid/releases/tag/v0.5), which installs
+Seen on v0.4 and fixed in [v0.5](https://github.com/DarthSandD/styx-desktop/releases/tag/v0.5), which installs
 over it and keeps the iOS system; these need no new issue:
 
 - **Safari's page stays black or white, or freezes after its first frame**, while Safari's own bar
@@ -73,7 +73,7 @@ over it and keeps the iOS system; these need no new issue:
 - **Flutter apps open to a black screen**: #341.
 
 The rest of what v0.5 fixed and brought (haptics, the motion sensors, Home from Android's Back) is
-in [its notes](https://github.com/tiann/iDroid/releases/tag/v0.5).
+in [its notes](https://github.com/DarthSandD/styx-desktop/releases/tag/v0.5).
 
 Still open in v0.5 and on `main`:
 
@@ -104,7 +104,7 @@ with the logs.
 
 ## What a device needs
 
-The first-run guide checks these; a device with a red item cannot run iDroid for now, and needs
+The first-run guide checks these; a device with a red item cannot run Styx Desktop for now, and needs
 no issue.
 
 | Requirement | Notes |
@@ -115,7 +115,7 @@ no issue.
 | 50 GB of free storage | |
 
 Processors without `paca`/`pacg` (such as the Dimensity 9500): #68 removed that requirement in
-[v0.3](https://github.com/tiann/iDroid/releases/tag/v0.3) (#20).
+[v0.3](https://github.com/DarthSandD/styx-desktop/releases/tag/v0.3) (#20).
 
 ## GPU
 
@@ -143,7 +143,7 @@ narrow shader shape and a triangle edge in the same pixel.
 
 That is the case when the guide's "Graphics" item says the GPU cannot draw for iOS. To ask for a
 GPU, give its tracking issue a 👍 or write in
-[Discussions](https://github.com/tiann/iDroid/discussions/categories/ideas), rather than opening
+[issues](https://github.com/DarthSandD/styx-desktop/issues), rather than opening
 an issue.
 
 ## The signing key
@@ -155,6 +155,6 @@ official app. Sign your own builds with your own key and package name
 ## How to report
 
 Right after the problem, before reopening the app (each boot overwrites the log), long-press
-iDroid's icon → **Settings** → **Feedback and diagnostics** → **Share logs**. Attach the ZIP to a
-[bug report](https://github.com/tiann/iDroid/issues/new/choose). A report without logs is closed
+Styx Desktop's icon → **Settings** → **Feedback and diagnostics** → **Share logs**. Attach the ZIP to a
+[bug report](https://github.com/DarthSandD/styx-desktop/issues/new/choose). A report without logs is closed
 at once; reply to it with them and it is reopened.

@@ -10,9 +10,9 @@ body:
       value: |
         **Before you report**
 
-        - Most stuck first boots are answered already: read the [known issues](https://github.com/tiann/iDroid/blob/main/KNOWN-ISSUES.md) first.
-        - Search [every issue, closed ones too](https://github.com/tiann/iDroid/issues?q=is%3Aissue). For the same problem, add your logs to the issue that is there.
-        - Questions, requests for a device and ideas go to [Discussions](https://github.com/tiann/iDroid/discussions).
+        - Most stuck first boots are answered already: read the [known issues](https://github.com/DarthSandD/styx-desktop/blob/main/KNOWN-ISSUES.md) first.
+        - Search [every issue, closed ones too](https://github.com/DarthSandD/styx-desktop/issues?q=is%3Aissue). For the same problem, add your logs to the issue that is there.
+        - Questions, requests for a device and ideas go in an issue here.
         - Every issue is read, and a mention does not move it ahead: @-mention the maintainer only for a disagreement, a decision or coordination.
 
   - type: checkboxes
@@ -20,7 +20,7 @@ body:
     attributes:
       label: Checks
       options:
-        - label: I use the [latest release](https://github.com/tiann/iDroid/releases/latest). Coming from v0.1, I uninstalled it and prepared the firmware again.
+        - label: I use the [latest release](https://github.com/DarthSandD/styx-desktop/releases/latest). Coming from v0.1, I uninstalled it and prepared the firmware again.
           required: true
         - label: I read the known issues and searched the issues, closed ones too.
           required: true

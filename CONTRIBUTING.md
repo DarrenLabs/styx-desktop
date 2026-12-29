@@ -19,7 +19,7 @@ To see what's missing in a language, add e.g. `--missing values-es`.
 
 ## License
 
-iDroid is under the GNU GPL, version 3 or later ([LICENSE](LICENSE)). What you contribute
+Styx Desktop is under the GNU GPL, version 3 or later ([LICENSE](LICENSE)). What you contribute
 is under the license of the file it goes into, the GPL unless the file says otherwise:
 you keep your copyright, and the project and everyone else receive your work under that
 license. Each source file says its license on its first line (or the line after `#!`):

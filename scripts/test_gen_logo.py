@@ -20,7 +20,7 @@ class GenLogoTest(unittest.TestCase):
         svg = gen_logo.logo_svg()
         root = ET.fromstring(svg)
         self.assertTrue(root.tag.endswith("svg"))
-        committed = (ROOT / "assets" / "idroid-logo.svg").read_text(encoding="utf-8")
+        committed = (ROOT / "assets" / "styx-desktop-logo.svg").read_text(encoding="utf-8")
         self.assertEqual(svg, committed)
 
     def test_boot_svg_is_valid_smil_and_matches_committed_asset(self):
@@ -29,7 +29,7 @@ class GenLogoTest(unittest.TestCase):
         self.assertTrue(root.tag.endswith("svg"))
         self.assertNotIn("<script", svg.lower())
         self.assertIn("animate", svg)
-        committed = (ROOT / "assets" / "idroid-boot.svg").read_text(encoding="utf-8")
+        committed = (ROOT / "assets" / "styx-desktop-boot.svg").read_text(encoding="utf-8")
         self.assertEqual(svg, committed)
 
     def test_main_generates_assets_matching_committed(self):
@@ -41,8 +41,8 @@ class GenLogoTest(unittest.TestCase):
             with mock.patch.object(gen_logo, "__file__", str(fake_script)):
                 gen_logo.main()
             for rel in (
-                "assets/idroid-logo.svg",
-                "assets/idroid-boot.svg",
+                "assets/styx-desktop-logo.svg",
+                "assets/styx-desktop-boot.svg",
                 "app/res/drawable/ic_launcher_foreground.xml",
                 "app/res/drawable/ic_launcher_monochrome.xml",
             ):
@@ -52,8 +52,8 @@ class GenLogoTest(unittest.TestCase):
                     self.assertIn("evenOdd", generated)
                 self.assertEqual(generated, (ROOT / rel).read_text(encoding="utf-8"), rel)
 
-    def test_apple_path_returns_nonempty_closed_subpath(self):
-        parts = gen_logo.apple()
+    def test_mark_path_returns_nonempty_closed_subpath(self):
+        parts = gen_logo.mark_paths()
         self.assertGreater(len(parts), 0)
         self.assertIn("M", parts[0])
         self.assertTrue(any("Z" in p or "z" in p for p in parts))

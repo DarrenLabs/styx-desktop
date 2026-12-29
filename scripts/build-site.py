@@ -312,7 +312,7 @@ def head(page, lang, title, description):
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         '<meta name="theme-color" content="#000000">',
-        '<link rel="icon" href="/idroid-logo.svg" type="image/svg+xml">',
+        '<link rel="icon" href="/styx-desktop-logo.svg" type="image/svg+xml">',
         '<link rel="stylesheet" href="/site.css">',
         f'<link rel="canonical" href="{url}">',
     ]

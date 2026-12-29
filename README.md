@@ -1,8 +1,40 @@
 <p align="center">
-  <img src="assets/idroid-logo.svg" alt="iDroid" width="96" height="96">
+  <img src="assets/styx-desktop-logo.svg" alt="Styx Desktop" width="96" height="96">
 </p>
 
-<h1 align="center">iDroid</h1>
+<h1 align="center">Styx Desktop</h1>
+
+<p align="center">
+  Native macOS on Android, by Darren Labs.<br>
+  A fork of <a href="https://github.com/tiann/iDroid">iDroid</a>, focused on the Mac desktop:
+  Claude Code on first installation, pre-connected to Styx Router.
+</p>
+
+Styx Desktop is Darren Labs' fork of [iDroid](https://github.com/tiann/iDroid) (GPL-3.0;
+see [LICENSE](LICENSE) and [TRADEMARKS.md](TRADEMARKS.md) — the iDroid name and picture
+belong to that project, this fork carries its own). Upstream runs Apple's systems
+natively on arm64 Android with no emulation and no root; this fork narrows the front
+door to one job:
+
+- **Native macOS on Android**, targeted first at the Samsung Galaxy S23 Ultra,
+  including the DeX / USB-C external-display desktop.
+- **Claude Code on first installation**, already connected to
+  [Styx Router](https://github.com/DarthSandD/styx-router) running on the same phone:
+  see [docs/first-boot-claude-code.md](docs/first-boot-claude-code.md) and
+  `scripts/first-boot-claude-code.sh`.
+- **Daily upstream sync**: tiann/iDroid changes are compared and ported every day,
+  merged only when CI is green.
+- **Windows apps are a later phase** (a Wine-style compatibility track). Native
+  Windows OS is not promised: Windows runs on the NT kernel, not XNU, so it cannot
+  come from this codebase.
+
+Everything below is the upstream iDroid README, kept with attribution. Where it says
+iDroid, read the upstream project; the app this fork builds is Styx Desktop
+(`dev.darrenlabs.styxdesktop`).
+
+---
+
+<h2 align="center">iDroid (upstream)</h2>
 
 <p align="center">
   Run unmodified iOS natively on Android, inside an ordinary app.<br>

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/darrenlabs/styxdesktop"
 
 STUBS = {
     "android.app.Activity": """
@@ -254,14 +254,14 @@ STUBS = {
         public JSONObject put(String k, long v) throws JSONException { map.put(k, v); return this; }
         @Override public String toString() { return "{}"; }
     """,
-    "dev.idroid.panel.R": """
+    "dev.darrenlabs.styxdesktop.R": """
         public static class string {
             public static final int folder_title = 1, folder_detail = 2, folder_choose = 3,
                     ipa_no_picker = 4, folder_stop = 5, folder_selected = 6,
                     folder_failed = 7, folder_ready = 8;
         }
     """,
-    "dev.idroid.panel.Dialogs": """
+    "dev.darrenlabs.styxdesktop.Dialogs": """
         public interface OnClickListener { void onClick(Object d, int which); }
         public static class Modal { public void setMessage(String s) {} }
         public static class Builder {
@@ -274,11 +274,11 @@ STUBS = {
         }
         public static Builder builder(android.app.Activity a) { return new Builder(); }
     """,
-    "dev.idroid.panel.InstallJobs": 'static final String HELPER = "helper/";',
-    "dev.idroid.panel.GuestFiles": """
+    "dev.darrenlabs.styxdesktop.InstallJobs": 'static final String HELPER = "helper/";',
+    "dev.darrenlabs.styxdesktop.GuestFiles": """
         static int copy(android.content.Context c, String src, java.io.File dst) { return 1; }
     """,
-    "dev.idroid.panel.Device": """
+    "dev.darrenlabs.styxdesktop.Device": """
         public enum Device {
             PHONE;
             static java.io.File homeDir;
@@ -289,7 +289,7 @@ STUBS = {
     """,
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.darrenlabs.styxdesktop;
 
 import android.content.ContentResolver;
 import android.content.Context;
@@ -401,7 +401,7 @@ class AndroidFolderLifecycleTest(unittest.TestCase):
             home.mkdir()
             for fqcn, body in STUBS.items():
                 write_stub(src, fqcn, body)
-            driver = src / "dev/idroid/panel/AndroidFolderLifecycleTest.java"
+            driver = src / "dev/darrenlabs/styxdesktop/AndroidFolderLifecycleTest.java"
             driver.parent.mkdir(parents=True, exist_ok=True)
             driver.write_text(DRIVER, encoding="utf-8")
             java_files = [str(p) for p in src.rglob("*.java")]
@@ -414,7 +414,7 @@ class AndroidFolderLifecycleTest(unittest.TestCase):
             )
             self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
             run = subprocess.run(
-                ["java", "-cp", str(out), "dev.idroid.panel.AndroidFolderLifecycleTest", str(home)],
+                ["java", "-cp", str(out), "dev.darrenlabs.styxdesktop.AndroidFolderLifecycleTest", str(home)],
                 capture_output=True,
                 text=True,
                 timeout=15,

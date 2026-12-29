@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/darrenlabs/styxdesktop"
 
 PURE_SOURCES = [
     "HapticDetector.java",
@@ -117,7 +117,7 @@ STUBS = {
         public static int w(String t, String s) { return 0; }
         public static int w(String t, String s, Throwable e) { return 0; }
     """,
-    "dev.idroid.panel.Device": """
+    "dev.darrenlabs.styxdesktop.Device": """
         public enum Device {
             PHONE, MAC;
             static java.io.File homeDir;
@@ -125,15 +125,15 @@ STUBS = {
             static Device current(android.content.Context c) { return PHONE; }
         }
     """,
-    "dev.idroid.panel.Haptics": """
+    "dev.darrenlabs.styxdesktop.Haptics": """
         static HapticDetector.Sink of(android.content.Context c) { return null; }
     """,
-    "dev.idroid.panel.HomeReady": """
+    "dev.darrenlabs.styxdesktop.HomeReady": """
         static boolean isSince(android.content.Context c, long ms) { return false; }
     """,
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.darrenlabs.styxdesktop;
 
 import android.content.Context;
 import android.net.LocalServerSocket;
@@ -229,7 +229,7 @@ class HapticLinkLifecycleTest(unittest.TestCase):
             home.mkdir()
             for fqcn, body in STUBS.items():
                 write_stub(src, fqcn, body)
-            driver = src / "dev/idroid/panel/HapticLinkLifecycleTest.java"
+            driver = src / "dev/darrenlabs/styxdesktop/HapticLinkLifecycleTest.java"
             driver.parent.mkdir(parents=True, exist_ok=True)
             driver.write_text(DRIVER, encoding="utf-8")
             java_files = [str(p) for p in src.rglob("*.java")]
@@ -241,7 +241,7 @@ class HapticLinkLifecycleTest(unittest.TestCase):
             )
             self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
             run = subprocess.run(
-                ["java", "-cp", str(out), "dev.idroid.panel.HapticLinkLifecycleTest", str(home)],
+                ["java", "-cp", str(out), "dev.darrenlabs.styxdesktop.HapticLinkLifecycleTest", str(home)],
                 capture_output=True,
                 text=True,
                 timeout=15,

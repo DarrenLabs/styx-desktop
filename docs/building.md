@@ -53,7 +53,7 @@ scripts/build-dns.sh        # DNS for Network.framework -> build/guest-dns
 scripts/build-installer.sh  # IPA installer, Maps/share/sensors, stopwatch pair and Mac input agent -> build/guest-installer
 scripts/build-location.sh   # the location daemon       -> build/guest-location
 scripts/build-cellular.sh   # the mobile signal daemon  -> build/guest-cellular
-scripts/build-apk.sh        # the Android app           -> build/apk/idroid.apk
+scripts/build-apk.sh        # the Android app           -> build/apk/styx-desktop.apk
 ```
 
 `scripts/build-apk.sh` also compiles `tools/fwprep` for Android (with Go) and packs whatever
@@ -92,7 +92,7 @@ scripts/demo.sh stop        # stop iOS and the app
 
 What `scripts/demo.sh` does:
 
-- Installs `build/apk/idroid.apk` over `adb` and launches `dev.idroid.panel`.
+- Installs `build/apk/styx-desktop.apk` over `adb` and launches `dev.darrenlabs.styxdesktop`.
 - If the app does not have a root yet, stages one into the app's data directory (the debug
   build is debuggable, so `run-as` can write there): copies the System volume from
   `/data/local/tmp/idroid/root` and creates a fresh Data volume from

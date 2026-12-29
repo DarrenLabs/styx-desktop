@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package dev.idroid.panel;
+package dev.darrenlabs.styxdesktop;
 
 public final class DeviceTierTest {
     private static String cpuinfo(String... specs) {

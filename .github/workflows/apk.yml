@@ -4,7 +4,7 @@
 # once (not a pre-release), which the app's check for new versions offers (UpdateCheck.java).
 #
 # A build of main (a push, or a run by hand) is the beta: the pre-release "beta", its tag
-# moved to the commit, its APK always iDroid-beta.apk, its name "iDroid beta VERSION", from
+# moved to the commit, its APK always StyxDesktop-beta.apk, its name "Styx Desktop beta VERSION", from
 # which the app reads the version (UpdateCheck.java) where the user turned on beta builds in
 # the settings.
 #
@@ -63,7 +63,7 @@ jobs:
       # key as a changed one is. Not scripts/gpu-sources.sh: a change to it changes no source.
       - id: key
         run: |
-          INPUTS=$(git ls-files -s -- guest site/idroid-logo.svg scripts/build-camera.sh scripts/build-airplay.sh \
+          INPUTS=$(git ls-files -s -- guest site/styx-desktop-logo.svg scripts/build-camera.sh scripts/build-airplay.sh \
             scripts/build-audio.sh scripts/build-gamepad.sh scripts/build-installer.sh scripts/build-dns.sh \
             scripts/build-location.sh scripts/build-hooks.sh scripts/build-daemon.sh scripts/build-stopwatch.sh \
             scripts/test-ftvc.sh tests/host/FtvcEncoderTest.m tests/host/ftvctimingtest.c \
@@ -335,13 +335,13 @@ jobs:
           scripts/build-apk.sh | tee build/apk.log
           # Every part is in it: build-apk.sh only warns about a missing one.
           if grep '^build-apk.sh: no' build/apk.log; then exit 1; fi
-          unzip -p build/apk/idroid.apk assets/airplay/H264H7.videoencoder |
+          unzip -p build/apk/styx-desktop.apk assets/airplay/H264H7.videoencoder |
             cmp - build/guest-airplay/H264H7.videoencoder
           for side in phone watch; do
             lib="native-clock-$side/idroid-stopwatch.dylib"
-            unzip -p build/apk/idroid.apk "assets/$lib" | cmp - "build/guest-stopwatch/$lib"
+            unzip -p build/apk/styx-desktop.apk "assets/$lib" | cmp - "build/guest-stopwatch/$lib"
           done
-          unzip -l build/apk/idroid.apk > build/apk-contents.txt
+          unzip -l build/apk/styx-desktop.apk > build/apk-contents.txt
           for lib in libidroid_vulkan.so libvulkan_freedreno.so libvulkan_panfrost.so; do
             grep -q "lib/arm64-v8a/$lib\$" build/apk-contents.txt ||
               { echo "::error::APK has no lib/arm64-v8a/$lib"; exit 1; }
@@ -353,9 +353,9 @@ jobs:
               { echo "::error::APK has no $asset"; exit 1; }
           done
           echo "version=$(sed -n 's/^build-apk.sh: version \([^ ]*\) .*/\1/p' build/apk.log)" >> "$GITHUB_OUTPUT"
-          NAME=iDroid-${GITHUB_REF_NAME//\//-}
-          [[ "$GITHUB_REF" == refs/tags/* ]] || NAME=iDroid-$(git rev-parse --short HEAD)
-          mkdir -p out && cp build/apk/idroid.apk "out/$NAME.apk"
+          NAME=StyxDesktop-${GITHUB_REF_NAME//\//-}
+          [[ "$GITHUB_REF" == refs/tags/* ]] || NAME=StyxDesktop-$(git rev-parse --short HEAD)
+          mkdir -p out && cp build/apk/styx-desktop.apk "out/$NAME.apk"
           (cd out && sha256sum "$NAME.apk" | tee "$NAME.apk.sha256")
           echo "NAME=$NAME" >> "$GITHUB_ENV"
 
@@ -365,7 +365,7 @@ jobs:
           mkdir -p build/hid-tests
           for test in GamepadAudio GamepadInput GamepadPairing GamepadRumble GamepadTouch KeyboardUsage MouseState; do
             javac --release 8 -Xlint:-options -cp "$CP" -d build/hid-tests "tests/host/${test}Test.java"
-            java -cp "build/hid-tests:$CP" "dev.idroid.panel.${test}Test"
+            java -cp "build/hid-tests:$CP" "dev.darrenlabs.styxdesktop.${test}Test"
           done
 
       - name: GPU driver selection, guest failure diagnostics and Send to iOS
@@ -374,7 +374,7 @@ jobs:
           mkdir -p build/panel-tests
           for test in GpuDriver ExitArchive SendActivity; do
             javac --release 8 -Xlint:-options -cp "$CP" -d build/panel-tests "tests/android/${test}Test.java"
-            java -cp "build/panel-tests:$CP" "dev.idroid.panel.${test}Test"
+            java -cp "build/panel-tests:$CP" "dev.darrenlabs.styxdesktop.${test}Test"
           done
 
       - name: Send to iOS copy
@@ -382,14 +382,14 @@ jobs:
           CP="build/apk/classes:$ANDROID_HOME/platforms/android-37.0/android.jar"
           mkdir -p build/panel-tests
           javac --release 8 -Xlint:-options -cp "$CP" -d build/panel-tests tests/android/SendActivityStreamTest.java
-          java -cp "build/panel-tests:$CP" dev.idroid.panel.SendActivityStreamTest
+          java -cp "build/panel-tests:$CP" dev.darrenlabs.styxdesktop.SendActivityStreamTest
 
       - name: TV remote
         run: |
           CP="build/apk/classes:$ANDROID_HOME/platforms/android-37.0/android.jar"
           mkdir -p build/tv-tests
           javac --release 8 -Xlint:-options -cp "$CP" -d build/tv-tests tests/android/TvRemoteTest.java
-          java -cp "build/tv-tests:$CP" dev.idroid.panel.TvRemoteTest
+          java -cp "build/tv-tests:$CP" dev.darrenlabs.styxdesktop.TvRemoteTest
 
       - uses: actions/upload-artifact@v7
         with:
@@ -417,7 +417,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          pattern: iDroid-*   # the APK's, not ios's parts
+          pattern: StyxDesktop-*   # the APK's, not ios's parts
           path: out
           merge-multiple: true
       # A release this job publishes raises no release event (GitHub starts no workflow for
@@ -455,7 +455,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          pattern: iDroid-*   # the APK's, not ios's parts
+          pattern: StyxDesktop-*   # the APK's, not ios's parts
           path: out
           merge-multiple: true
       - name: Beta
@@ -468,8 +468,8 @@ jobs:
           TAG=beta
           [ -n "$VERSION" ]
           mkdir beta
-          mv out/*.apk beta/iDroid-beta.apk
-          (cd beta && sha256sum iDroid-beta.apk | tee iDroid-beta.apk.sha256)
+          mv out/*.apk beta/StyxDesktop-beta.apk
+          (cd beta && sha256sum StyxDesktop-beta.apk | tee StyxDesktop-beta.apk.sha256)
           SHORT=${GITHUB_SHA:0:7}
           LATEST=$(gh release view --json tagName --jq .tagName 2>/dev/null || true)
           LOG=""
@@ -503,9 +503,9 @@ jobs:
             gh api "repos/$GH_REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
           fi
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" beta/iDroid-beta.apk beta/iDroid-beta.apk.sha256 --clobber
-            gh release edit "$TAG" --prerelease --latest=false --title "iDroid beta $VERSION" --notes-file notes.md
+            gh release upload "$TAG" beta/StyxDesktop-beta.apk beta/StyxDesktop-beta.apk.sha256 --clobber
+            gh release edit "$TAG" --prerelease --latest=false --title "Styx Desktop beta $VERSION" --notes-file notes.md
           else
-            gh release create "$TAG" beta/iDroid-beta.apk beta/iDroid-beta.apk.sha256 --verify-tag \
-              --prerelease --latest=false --title "iDroid beta $VERSION" --notes-file notes.md
+            gh release create "$TAG" beta/StyxDesktop-beta.apk beta/StyxDesktop-beta.apk.sha256 --verify-tag \
+              --prerelease --latest=false --title "Styx Desktop beta $VERSION" --notes-file notes.md
           fi

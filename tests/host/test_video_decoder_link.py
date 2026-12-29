@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/darrenlabs/styxdesktop"
 
 PURE_SOURCES = [
     "AvcProtocol.java",
@@ -226,8 +226,8 @@ STUBS = {
         public static int w(String t, String s) { return 0; }
         public static int w(String t, String s, Throwable e) { return 0; }
     """,
-    "dev.idroid.panel.DisplayLink": "static final boolean LOADED = false;",
-    "dev.idroid.panel.AerialDecoder": """
+    "dev.darrenlabs.styxdesktop.DisplayLink": "static final boolean LOADED = false;",
+    "dev.darrenlabs.styxdesktop.AerialDecoder": """
         implements java.io.Closeable
         android.media.MediaCodec codec;
         boolean semiPlanar;
@@ -237,7 +237,7 @@ STUBS = {
         void readAhead(AvcProtocol s) {}
         public void close() {}
     """,
-    "dev.idroid.panel.VideoFrames": """
+    "dev.darrenlabs.styxdesktop.VideoFrames": """
         implements java.io.Closeable
         int width, height;
         boolean direct;
@@ -247,7 +247,7 @@ STUBS = {
     """,
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.darrenlabs.styxdesktop;
 
 import android.net.LocalServerSocket;
 import android.net.LocalSocket;
@@ -320,7 +320,7 @@ class VideoDecoderLinkLifecycleTest(unittest.TestCase):
             home.mkdir()
             for fqcn, body in STUBS.items():
                 write_stub(src, fqcn, body)
-            driver = src / "dev/idroid/panel/VideoDecoderLinkLifecycleTest.java"
+            driver = src / "dev/darrenlabs/styxdesktop/VideoDecoderLinkLifecycleTest.java"
             driver.parent.mkdir(parents=True, exist_ok=True)
             driver.write_text(DRIVER, encoding="utf-8")
             java_files = [str(p) for p in src.rglob("*.java")]
@@ -332,7 +332,7 @@ class VideoDecoderLinkLifecycleTest(unittest.TestCase):
             )
             self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
             run = subprocess.run(
-                ["java", "-cp", str(out), "dev.idroid.panel.VideoDecoderLinkLifecycleTest", str(home)],
+                ["java", "-cp", str(out), "dev.darrenlabs.styxdesktop.VideoDecoderLinkLifecycleTest", str(home)],
                 capture_output=True,
                 text=True,
                 timeout=15,

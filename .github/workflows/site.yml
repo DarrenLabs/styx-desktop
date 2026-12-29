@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Styx Desktop fork: the site is upstream iDroid's; do not publish it from the fork.
+    if: github.repository == 'tiann/iDroid'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -1,4 +1,4 @@
-// The phone in the hero: iDroid's boot animation (idroid-boot.svg, the one the app shows), then
+// The phone in the hero: iDroid's boot animation (styx-desktop-boot.svg, the one the app shows), then
 // a small iOS 26 to play with: the lock screen, the Home Screen, sixteen apps, Control Center
 // and the frame's side buttons. Without this file the page shows the boot picture in the HTML.
 //
@@ -14,7 +14,7 @@
   if (!screen || !screen.animate || !window.PointerEvent) return;
   var root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var replay = document.querySelector(".replay");
-  // idroid-boot.svg (tools/gen_logo.py) tells its story by 3.7 s and blinks at 3.95 s; after
+  // styx-desktop-boot.svg (tools/gen_logo.py) tells its story by 3.7 s and blinks at 3.95 s; after
   // that the robot only waits, as the app's does for iOS, until the loop goes dark at 8.4 s.
   // The page plays up to END, at its own pace, by setting the SVG's clock each frame, and the
   // cover fades out with the robot on it.
@@ -493,7 +493,7 @@
       pick(today);
     },
     photos: function (bd) {
-      var all = st.shots.concat(['url("/idroid-logo.svg")', 'url("/idroid-boot.svg")'], TILES, TILES.slice().reverse());
+      var all = st.shots.concat(['url("/idroid-logo.svg")', 'url("/styx-desktop-boot.svg")'], TILES, TILES.slice().reverse());
       bd.innerHTML = '<h3 class="lt">' + T.apps.photos + '</h3><div class="tiles">' + all.map(function (t) { return '<button type="button" style=\'background-image:' + t + "'></button>"; }).join("") + "</div>";
       bd.parentNode.insertAdjacentHTML("beforeend", '<div class="seg gl lite">' + T.photoTabs.map(function (n, i) { return '<button type="button"' + (i ? "" : ' class="on"') + ">" + n + "</button>"; }).join("") + "</div>");
       var view = h("div", "view", "<i></i>"); view.hidden = true; bd.parentNode.appendChild(view);
@@ -772,7 +772,7 @@
 
   // ---------- boot ----------
   var svgText = null, run = 0;
-  var BOOT_SVG = "/idroid-boot.svg";  // by absolute path: the page is also /zh/
+  var BOOT_SVG = "/styx-desktop-boot.svg";  // by absolute path: the page is also /zh/
   var svgReady = window.fetch ? fetch(BOOT_SVG).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; }) : Promise.resolve(null);
   svgReady.then(function (t) { svgText = t; });
   function boot() {

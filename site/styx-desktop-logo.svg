@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="Styx Desktop: a desktop window over the river Styx">
+<!-- Written by tools/gen_logo.py. -->
+<title>Styx Desktop: a desktop window over the river Styx</title>
+<rect x="0" y="0" width="108" height="108" rx="24" fill="#0B1226"/>
+<path fill="#0B1226" stroke="#5EE7FF" stroke-width="4" d="M34,30 L74,30 A6,6 0 0 1 80,36 L80,72 A6,6 0 0 1 74,78 L34,78 A6,6 0 0 1 28,72 L28,36 A6,6 0 0 1 34,30 Z"/>
+<path stroke="#5EE7FF" stroke-width="3" fill="none" d="M28,44 L80,44"/>
+<path fill="#A78BFA" d="M35,37 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0 M44,37 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0"/>
+<path stroke="#A78BFA" stroke-width="4.5" stroke-linecap="round" fill="none" d="M36,63 C43,55 49,71 57,63 C63,57 68,61 73,58"/>
+</svg>

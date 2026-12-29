@@ -10,19 +10,19 @@ from test_wifi_link import PANEL, STUBS as WIFI_STUBS
 
 
 STUBS = dict(WIFI_STUBS)
-del STUBS["dev.idroid.panel.CarPlay"]
+del STUBS["dev.darrenlabs.styxdesktop.CarPlay"]
 STUBS.update({
-    "dev.idroid.panel.Device": """
+    "dev.darrenlabs.styxdesktop.Device": """
         static final Device PHONE = new Device();
         static Device current(android.content.Context c) { return PHONE; }
     """,
-    "dev.idroid.panel.BluetoothLink": "static boolean supported(android.content.Context c) { return true; }",
-    "dev.idroid.panel.WifiLink": """
+    "dev.darrenlabs.styxdesktop.BluetoothLink": "static boolean supported(android.content.Context c) { return true; }",
+    "dev.darrenlabs.styxdesktop.WifiLink": """
         static int announced;
         static void refresh() { announced = CarPlay.requestSession(); }
         static java.io.File socketPath(android.content.Context c) { return new java.io.File("unused"); }
     """,
-    "dev.idroid.panel.LocationLink": """
+    "dev.darrenlabs.styxdesktop.LocationLink": """
         static int routeChanges;
         static void onCarPlayRouteChanged() { ++routeChanges; }
     """,
@@ -189,7 +189,7 @@ STUBS["android.net.ConnectivityManager"] = STUBS["android.net.ConnectivityManage
     }
 """
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.darrenlabs.styxdesktop;
 import android.content.Context;
 import android.net.*;
 import android.net.ConnectivityManager.NetworkCallback;
@@ -605,7 +605,7 @@ class CarPlayRequestTest(unittest.TestCase):
                        ("CarPlay", "CarPlayRoute", "BluetoothHandoff", "LocalSocketInput")]
             subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-d", tmp,
                             *folder.glob("*.java"), *sources], check=True)
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.RequestReplay"], check=True, timeout=15)
+            subprocess.run(["java", "-cp", tmp, "dev.darrenlabs.styxdesktop.RequestReplay"], check=True, timeout=15)
 
     def test_stop_shuts_down_blocked_bind_listener(self):
         stubs = dict(STUBS)
@@ -678,7 +678,7 @@ class CarPlayRequestTest(unittest.TestCase):
                 if (l != null && l.fd == fd && how == OsConstants.SHUT_RDWR) l.woken.countDown();
             }
         """
-        driver = """package dev.idroid.panel;
+        driver = """package dev.darrenlabs.styxdesktop;
 import android.content.Context;
 import android.net.LocalServerSocket;
 import android.net.LocalSocket;
@@ -755,7 +755,7 @@ public class BindShutdownReplay {
                        ("CarPlay", "CarPlayRoute", "BluetoothHandoff", "LocalSocketInput")]
             subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-d", tmp,
                             *folder.glob("*.java"), *sources], check=True)
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.BindShutdownReplay"], check=True, timeout=15)
+            subprocess.run(["java", "-cp", tmp, "dev.darrenlabs.styxdesktop.BindShutdownReplay"], check=True, timeout=15)
 
     def test_failed_new_join_preserves_existing_session(self):
         stubs = dict(STUBS)
@@ -807,7 +807,7 @@ public class BindShutdownReplay {
                 }
             }
         """
-        stubs["dev.idroid.panel.WifiLink"] = """
+        stubs["dev.darrenlabs.styxdesktop.WifiLink"] = """
             static int announced;
             static boolean failNextRefresh;
             static void refresh() {
@@ -819,7 +819,7 @@ public class BindShutdownReplay {
             }
             static java.io.File socketPath(android.content.Context c) { return new java.io.File("unused"); }
         """
-        driver = """package dev.idroid.panel;
+        driver = """package dev.darrenlabs.styxdesktop;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.os.Handler;
@@ -917,4 +917,4 @@ public class FailedJoinReplay {
                        ("CarPlay", "CarPlayRoute", "BluetoothHandoff", "LocalSocketInput")]
             subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-d", tmp,
                             *folder.glob("*.java"), *sources], check=True)
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.FailedJoinReplay"], check=True, timeout=15)
+            subprocess.run(["java", "-cp", tmp, "dev.darrenlabs.styxdesktop.FailedJoinReplay"], check=True, timeout=15)

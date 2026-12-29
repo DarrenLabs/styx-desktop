@@ -572,7 +572,8 @@ func validBinaryPlist(path string) bool {
 // A pruned cache may contain only our jobs. It is not a firmware source.
 func hasNativeJobs(jobs map[string]any) bool {
 	for key, raw := range jobs {
-		if _, ok := raw.(map[string]any); ok && !strings.HasPrefix(key, "/System/Library/LaunchDaemons/dev.idroid.") {
+		if _, ok := raw.(map[string]any); ok && !strings.HasPrefix(key, "/System/Library/LaunchDaemons/dev.idroid.") &&
+			!strings.HasPrefix(key, "/System/Library/LaunchDaemons/dev.darrenlabs.") {
 			return true
 		}
 	}
@@ -879,6 +880,7 @@ const installerJobKey = "/System/Library/LaunchDaemons/dev.idroid.installd.plist
 const dnsJobKey = "/System/Library/LaunchDaemons/dev.idroid.dns.plist"
 const locationJobKey = "/System/Library/LaunchDaemons/dev.idroid.location.plist"
 const cellularJobKey = "/System/Library/LaunchDaemons/dev.idroid.cellular.plist"
+const firstBootJobKey = "/System/Library/LaunchDaemons/dev.darrenlabs.styxdesktop.firstboot.plist"
 const mdnsJobKey = "/System/Library/LaunchDaemons/com.apple.mDNSResponder.plist"
 
 func daemonJob(takeDnssd bool) map[string]any {
@@ -929,8 +931,25 @@ func cellularJob() map[string]any {
 	}
 }
 
-// Bump whenever daemonJob, installerJob, locationJob, cellularJob, or the DNS job definition changes.
-const ownJobsStampVersion = "own-v4"
+// Styx Desktop's first-boot agent (guest/firstboot/styx-first-boot.sh, staged to
+// /usr/libexec/styx-first-boot by GuestFiles): on macOS it installs Claude Code and
+// connects it to Styx Router on the phone, once, as the darwin user. It exits 0
+// when done or still waiting for the router token from the panel, and non-zero on
+// a failed install, which KeepAlive retries after the throttle.
+func firstBootJob() map[string]any {
+	return map[string]any{
+		"Label":            "dev.darrenlabs.styxdesktop.firstboot",
+		"ProgramArguments": []any{"/bin/sh", "/usr/libexec/styx-first-boot"},
+		"UserName":         "darwin",
+		"RunAtLoad":        true,
+		"KeepAlive":        map[string]any{"SuccessfulExit": false},
+		"ThrottleInterval": int64(300),
+		"ProcessType":      "Background",
+	}
+}
+
+// Bump whenever daemonJob, installerJob, locationJob, cellularJob, firstBootJob, or the DNS job definition changes.
+const ownJobsStampVersion = "own-v5"
 
 func ownJobsStamp(root string, st os.FileInfo) string {
 	_, daemonErr := os.Stat(filepath.Join(root, "usr/libexec/idroid-daemon"))
@@ -938,12 +957,13 @@ func ownJobsStamp(root string, st os.FileInfo) string {
 	_, dnsErr := os.Stat(filepath.Join(root, "usr/libexec/idroid-dns"))
 	_, locErr := os.Stat(filepath.Join(root, "usr/libexec/idroid-location"))
 	_, cellErr := os.Stat(filepath.Join(root, "usr/libexec/idroid-cellular"))
+	_, firstBootErr := os.Stat(filepath.Join(root, "usr/libexec/styx-first-boot"))
 	var ino uint64
 	if sys, ok := st.Sys().(*syscall.Stat_t); ok {
 		ino = sys.Ino
 	}
-	return fmt.Sprintf("%s daemon=%t inst=%t dns=%t loc=%t cell=%t size=%d mtime=%d ino=%d\n",
-		ownJobsStampVersion, daemonErr == nil, instErr == nil, dnsErr == nil, locErr == nil, cellErr == nil, st.Size(), st.ModTime().UnixNano(), ino)
+	return fmt.Sprintf("%s daemon=%t inst=%t dns=%t loc=%t cell=%t firstboot=%t size=%d mtime=%d ino=%d\n",
+		ownJobsStampVersion, daemonErr == nil, instErr == nil, dnsErr == nil, locErr == nil, cellErr == nil, firstBootErr == nil, st.Size(), st.ModTime().UnixNano(), ino)
 }
 
 // ensureOwnJobs puts iDroid's daemons into /System/Library/xpc/launchd.plist where they are
@@ -1001,6 +1021,17 @@ func ensureOwnJobs(root string) error {
 // com.apple.dnssd.service from mDNSResponder. Says whether anything changed.
 func ownJobs(root string, lds map[string]any) bool {
 	changed := false
+	// Styx Desktop first-boot agent: macOS only, where GuestFiles staged the script.
+	if _, err := os.Stat(filepath.Join(root, "usr/libexec/styx-first-boot")); err == nil && isMac(root) {
+		want := firstBootJob()
+		if !reflect.DeepEqual(lds[firstBootJobKey], want) {
+			lds[firstBootJobKey] = want
+			changed = true
+		}
+	} else if lds[firstBootJobKey] != nil {
+		delete(lds, firstBootJobKey)
+		changed = true
+	}
 	mdns, _ := lds[mdnsJobKey].(map[string]any)
 	services, _ := mdns["MachServices"].(map[string]any)
 	const service = "com.apple.dnssd.service"

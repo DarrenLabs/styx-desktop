@@ -18,10 +18,12 @@ door to one job:
 
 - **Native macOS on Android**, targeted first at the Samsung Galaxy S23 Ultra,
   including the DeX / USB-C external-display desktop.
-- **Claude Code on first installation**, already connected to
-  [Styx Router](https://github.com/DarthSandD/styx-router) running on the same phone:
-  see [docs/first-boot-claude-code.md](docs/first-boot-claude-code.md) and
-  `scripts/first-boot-claude-code.sh`.
+- **Claude Code on first installation, automated in the app**: paste your
+  [Styx Router](https://github.com/DarthSandD/styx-router) token once in Styx Desktop
+  Settings, and on the next macOS boot a bundled first-boot agent installs Claude Code
+  in the Mac and connects it to the router on the same phone. No Terminal needed;
+  `scripts/first-boot-claude-code.sh` remains as the manual fallback. See
+  [docs/first-boot-claude-code.md](docs/first-boot-claude-code.md).
 - **Daily upstream sync**: tiann/iDroid changes are compared and ported every day,
   merged only when CI is green.
 - **Windows apps are a later phase** (a Wine-style compatibility track). Native

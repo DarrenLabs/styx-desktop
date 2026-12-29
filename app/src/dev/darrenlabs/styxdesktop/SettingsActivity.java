@@ -2410,6 +2410,8 @@ public final class SettingsActivity extends Activity {
                     v -> MacApps.choose(this));
             row(g, getString(R.string.files_mac_downloads), getString(R.string.mac_downloads_detail),
                     v -> MacApps.downloads(this));
+            row(g, getString(R.string.styx_first_boot_title), StyxFirstBoot.status(this),
+                    v -> StyxFirstBoot.prompt(this, this::render));
             return;
         }
         row(g, getString(R.string.ipa_pick), getString(R.string.ipa_pick_detail, current.system),

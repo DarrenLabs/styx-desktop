@@ -1,8 +1,25 @@
 # First boot: Claude Code, pre-connected to Styx Router
 
-Styx Desktop's first-installation promise: boot macOS, open Terminal, run one
-script, and Claude Code is installed and already talking to Styx Router on the
-same phone. No Anthropic login, no manual config editing.
+Styx Desktop's first-installation promise is automated in the app: paste your
+Styx Router token once in Styx Desktop Settings (Apps, "Claude Code + Styx
+Router"), boot macOS, and a bundled first-boot agent installs Claude Code in
+the Mac and connects it to Styx Router on the same phone. No Terminal, no
+Anthropic login, no manual config editing. The settings row shows the agent's
+status, from its log in Mac Downloads.
+
+How the automation is wired, using the codebase's existing mechanisms: the
+agent script (`guest/firstboot/styx-first-boot.sh`) ships in the APK under
+`assets/daemons-mac/`, `GuestFiles` stages it to `/usr/libexec/styx-first-boot`
+at every macOS boot, and fwprep registers it as a LaunchDaemon job
+(`dev.darrenlabs.styxdesktop.firstboot`, run at load as user `darwin`) in
+launchd's cache, like the other guest daemons. The panel passes the token
+through Mac Downloads as `.styx-desktop-setup`; the agent reads it, deletes it
+after setup succeeds, writes `.styx-first-boot.log` and a
+`.styx-first-boot.done` marker beside it, and retries on the next boot if the
+network or install failed. Saving a fresh token in Settings re-arms it.
+
+The manual script below remains as the fallback/debug path, with the same
+logic.
 
 ## Before you start
 
@@ -25,7 +42,7 @@ Claude Code's native macOS installer needs no Node.js and ships an Apple Silicon
 build, which runs natively on the phone's arm64 CPU under ikernel, the same way
 the rest of macOS user space does.
 
-## Run it
+## Manual fallback: run it yourself
 
 Copy `scripts/first-boot-claude-code.sh` into the guest (for example through the
 Mac Downloads folder), then in the guest's Terminal:

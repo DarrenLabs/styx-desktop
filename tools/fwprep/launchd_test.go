@@ -3888,6 +3888,54 @@ func TestLocationJob(t *testing.T) {
 	}
 }
 
+func TestFirstBootJob(t *testing.T) {
+	root := t.TempDir()
+	cache := filepath.Join(root, "System/Library/xpc/launchd.plist")
+	agent := filepath.Join(root, "usr/libexec/styx-first-boot")
+	sv := filepath.Join(root, "System/Library/CoreServices/SystemVersion.plist")
+	for _, file := range []string{cache, agent, sv} {
+		if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := writePlist(cache, map[string]any{"LaunchDaemons": map[string]any{}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(agent, nil, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(sv, []byte(`<plist version="1.0"><dict><key>ProductName</key><string>macOS</string></dict></plist>`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	read := func() map[string]any {
+		raw, err := os.ReadFile(cache)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var doc map[string]any
+		if _, err := plist.Unmarshal(raw, &doc); err != nil {
+			t.Fatal(err)
+		}
+		return doc["LaunchDaemons"].(map[string]any)
+	}
+	if err := ensureOwnJobs(root); err != nil {
+		t.Fatal(err)
+	}
+	if job := read()[firstBootJobKey]; !reflect.DeepEqual(job, firstBootJob()) {
+		t.Fatalf("first-boot job = %#v", job)
+	}
+	// Without the agent, no job.
+	if err := os.Remove(agent); err != nil {
+		t.Fatal(err)
+	}
+	if err := ensureOwnJobs(root); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := read()[firstBootJobKey]; ok {
+		t.Fatal("the first-boot job stayed without its agent")
+	}
+}
+
 func TestCellularJob(t *testing.T) {
 	root := t.TempDir()
 	cache := filepath.Join(root, "System/Library/xpc/launchd.plist")

@@ -60,7 +60,11 @@ final class GuestFiles {
         Device device = Device.current(c);
         if (device == Device.MAC) {
             copyCached(c, "assets/audio-mac/iDroidAudio.driver/", new File(root, "Library/Audio/Plug-Ins/HAL/iDroidAudio.driver"));
+            // Includes styx-first-boot, the Claude Code + Styx Router first-boot agent.
             copyCached(c, "assets/daemons-mac/", new File(root, "usr/libexec"));
+            // Hand the agent its setup file (router token from Settings), in case the
+            // token was entered before macOS was set up or a previous run consumed it.
+            StyxFirstBoot.writeSetupFile(c);
             appCryptex(c, root, device);
             daemonJobs(c, root, false, null, null);
             timeZone(root, device);

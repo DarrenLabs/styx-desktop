@@ -6,6 +6,16 @@
     <string name="files_mac_downloads_summary">The Downloads folder in Finder</string>
     <string name="mac_downloads_detail">Open Downloads in Android Files to move files between Android and Finder</string>
     <string name="mac_downloads_help">After setting up macOS, open the location list in Android Files and choose Mac Downloads.</string>
+    <string name="styx_first_boot_title">Claude Code + Styx Router</string>
+    <string name="styx_first_boot_note">Paste your Styx Router token once. On the next macOS boot, Styx Desktop installs Claude Code in the Mac and connects it to Styx Router on this phone automatically. Model names must match what your router serves; leave them blank for the defaults.</string>
+    <string name="styx_first_boot_token">Styx Router token</string>
+    <string name="styx_first_boot_model">Model (optional)</string>
+    <string name="styx_first_boot_small_model">Small/fast model (optional)</string>
+    <string name="styx_first_boot_no_token">Not set up: paste your Styx Router token once</string>
+    <string name="styx_first_boot_no_mac">Token saved; set up macOS and it installs on first boot</string>
+    <string name="styx_first_boot_waiting">Token saved; installs automatically on the next macOS boot</string>
+    <string name="styx_first_boot_done">Installed and connected to Styx Router</string>
+    <string name="styx_first_boot_saved">Saved. Claude Code installs automatically on the next macOS boot.</string>
     <string name="mac_dmg">Extract apps from a DMG</string>
     <string name="mac_dmg_detail">Choose a disk image in Mac Downloads. Apps go into a new folder beside the image.</string>
     <string name="mac_dmg_pick">Choose an image to extract. Apps will stay in Downloads until you move or open them in Finder.</string>

@@ -282,6 +282,10 @@ else
   echo "build-apk.sh: no complete stopwatch pair; run scripts/build-installer.sh for companion sync"
 fi
 mkdir -p "$O/assets/daemons-mac"
+# Styx Desktop first-boot agent: a shell script, no Xcode build; GuestFiles stages
+# it to /usr/libexec/styx-first-boot and fwprep registers its LaunchDaemon job.
+cp guest/firstboot/styx-first-boot.sh "$O/assets/daemons-mac/styx-first-boot"
+chmod +x "$O/assets/daemons-mac/styx-first-boot"
 if [ -f build/guest-dns/idroid-dns-mac ]; then
   cp build/guest-dns/idroid-dns-mac "$O/assets/daemons-mac/idroid-dns"
 else

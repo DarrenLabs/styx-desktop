@@ -943,7 +943,7 @@ func firstBootJob() map[string]any {
 		"UserName":         "darwin",
 		"RunAtLoad":        true,
 		"KeepAlive":        map[string]any{"SuccessfulExit": false},
-		"ThrottleInterval": int64(300),
+		"ThrottleInterval": uint64(300),
 		"ProcessType":      "Background",
 	}
 }

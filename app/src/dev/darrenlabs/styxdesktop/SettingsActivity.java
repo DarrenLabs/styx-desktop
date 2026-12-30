@@ -603,7 +603,7 @@ public final class SettingsActivity extends Activity {
         Device current = Device.current(this);
         switch (p) {
             case CONTROLS: return current.ios() || current == Device.MAC;
-            case APPS: return current.supportsIpa() || current == Device.MAC;
+            case APPS: return true;  // Claude Code + Styx Router setup lives here, every device
             case HARDWARE: return true;
             case MAC_DESKTOP: return current == Device.MAC;
             default: return true;
@@ -2405,13 +2405,16 @@ public final class SettingsActivity extends Activity {
         title.setText(R.string.settings_cat_apps);
         Device current = Device.current(this);
         LinearLayout g = group(null);
+        // Claude Code setup is reachable whatever device is current: the token
+        // is entered here, and hiding the row until the Mac is selected left
+        // the guest agent waiting for a token nobody could enter.
+        row(g, getString(R.string.styx_first_boot_title), StyxFirstBoot.status(this),
+                v -> StyxFirstBoot.prompt(this, this::render));
         if (current == Device.MAC) {
             row(g, getString(R.string.mac_dmg), getString(R.string.mac_dmg_detail),
                     v -> MacApps.choose(this));
             row(g, getString(R.string.files_mac_downloads), getString(R.string.mac_downloads_detail),
                     v -> MacApps.downloads(this));
-            row(g, getString(R.string.styx_first_boot_title), StyxFirstBoot.status(this),
-                    v -> StyxFirstBoot.prompt(this, this::render));
             return;
         }
         row(g, getString(R.string.ipa_pick), getString(R.string.ipa_pick_detail, current.system),

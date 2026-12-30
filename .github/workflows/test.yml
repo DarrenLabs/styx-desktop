@@ -212,6 +212,7 @@ jobs:
             app/src/dev/darrenlabs/styxdesktop/AlarmPair.java app/tests/AlarmPairTest.java \
             app/src/dev/darrenlabs/styxdesktop/CountdownPair.java app/tests/CountdownPairTest.java \
             app/src/dev/darrenlabs/styxdesktop/StopwatchPair.java app/tests/StopwatchPairTest.java \
+            app/src/dev/darrenlabs/styxdesktop/FirstBootPromptPolicy.java app/tests/FirstBootPromptPolicyTest.java \
             app/src/dev/darrenlabs/styxdesktop/RealPath.java \
             app/src/dev/darrenlabs/styxdesktop/PackageBootstrap.java app/src/dev/darrenlabs/styxdesktop/PackageDownload.java app/src/dev/darrenlabs/styxdesktop/Pin.java tests/host/PinTest.java \
             tests/host/PackageBootstrapTest.java tests/android/PackageDownloadTest.java \
@@ -279,7 +280,7 @@ jobs:
             app/src/dev/darrenlabs/styxdesktop/ColorTransformState.java tests/android/ColorTransformStateTest.java \
             app/src/dev/darrenlabs/styxdesktop/CellularMapping.java tests/android/CellularMappingTest.java
           for cls in PackageBootstrapTest PackageDownloadTest PhoneDisplayTest DeviceTierTest AudioCatchUpTest PosterCacheTest IconCacheTest MacDesktopTest ScrollPacingTest TouchpadScrollTest MacKeyMapTest \
-                     AudioIdlePolicyTest AlarmPairTest CountdownPairTest StopwatchPairTest \
+                     AudioIdlePolicyTest AlarmPairTest CountdownPairTest StopwatchPairTest FirstBootPromptPolicyTest \
                      ExternalTrackpadTest AvcProtocolTest BluetoothDiscoveryTest BluetoothAttributesTest \
                      BluetoothSinkTest BluetoothHandoffTest TorchLinkTest FirmwareChunkLogTest \
                      FirmwareConnectionsTest IpaSpaceTest IpaPayloadTest \

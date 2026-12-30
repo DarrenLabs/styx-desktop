@@ -3193,7 +3193,7 @@ public final class SettingsActivity extends Activity {
     }
 
     @SuppressWarnings("deprecation")
-    private static String describeDisplay(Display d) {
+    private String describeDisplay(Display d) {
         if (d == null) return "";
         DisplayMetrics dm = new DisplayMetrics();
         d.getRealMetrics(dm);
@@ -3204,7 +3204,7 @@ public final class SettingsActivity extends Activity {
         if (name != null) name = name.trim();
         if (name != null && !name.isEmpty() && !res.isEmpty()) return name + " (" + res + ")";
         if (!res.isEmpty()) return res;
-        return name != null && !name.isEmpty() ? name : "External";
+        return name != null && !name.isEmpty() ? name : getString(R.string.mac_external_display);
     }
 
     private String desktopSummary() {

@@ -562,7 +562,13 @@ public class MainActivity extends Activity {
         if (savedInstanceState == null) handleQuickActions(getIntent());
         else pendingQuickActions = savedInstanceState.getBoolean("pending_quick_actions", false);
         UpdateCheck.onLaunch(this);  // a newer release on GitHub: offered in a dialog
-        if (savedInstanceState == null) maybeWarnBatteryOptimization();
+        if (savedInstanceState == null) {
+            maybeWarnBatteryOptimization();
+            // Claude Code setup: offer the router token once, not buried in
+            // Settings. Skipped while the battery dialog is up; it offers
+            // again on a later launch (at most once a day after Later).
+            if (batteryDialog == null) StyxFirstBoot.maybePromptOnLaunch(this);
+        }
     }
 
     private Dialogs.Modal batteryDialog;

@@ -36,6 +36,7 @@ final class StyxFirstBoot {
     private static final String KEY_TOKEN = "router_token";
     private static final String KEY_MODEL = "model";
     private static final String KEY_SMALL_MODEL = "small_model";
+    private static final String KEY_PROMPT_DISMISSED = "prompt_dismissed_at";
     static final String SETUP_FILE = ".styx-desktop-setup";
     static final String LOG_FILE = ".styx-first-boot.log";
     static final String DONE_FILE = ".styx-first-boot.done";
@@ -46,17 +47,62 @@ final class StyxFirstBoot {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    /** One line for the settings row: done, waiting, or the agent's last log line. */
+    private static boolean hasToken(Context c) {
+        return !prefs(c).getString(KEY_TOKEN, "").isEmpty();
+    }
+
+    private static boolean isDone(Context c) {
+        File downloads = IosFiles.macDownloads(c);
+        return downloads != null && new File(downloads, DONE_FILE).isFile();
+    }
+
+    /**
+     * One line for the settings row, always saying what to do next: paste the
+     * token, boot macOS, or nothing (done). A failed agent run shows its reason.
+     */
     static String status(Context c) {
         File downloads = IosFiles.macDownloads(c);
         if (downloads != null && new File(downloads, DONE_FILE).isFile())
             return c.getString(R.string.styx_first_boot_done);
-        if (prefs(c).getString(KEY_TOKEN, "").isEmpty())
+        String last = downloads != null ? lastLogLine(new File(downloads, LOG_FILE)) : null;
+        if (!hasToken(c)) {
+            if (last != null && last.contains("installed, waiting for token"))
+                return c.getString(R.string.styx_first_boot_installed_waiting);
             return c.getString(R.string.styx_first_boot_no_token);
+        }
         if (downloads == null)
             return c.getString(R.string.styx_first_boot_no_mac);
-        String last = lastLogLine(new File(downloads, LOG_FILE));
-        return last != null ? last : c.getString(R.string.styx_first_boot_waiting);
+        if (last != null && (last.contains("failed") || last.contains("did not answer")))
+            return c.getString(R.string.styx_first_boot_failed, last);
+        return c.getString(R.string.styx_first_boot_waiting);
+    }
+
+    /**
+     * First-run surfacing: while no token is saved, offer setup on launch, at
+     * most once a day after Later. The settings row stays reachable always;
+     * this only makes sure nobody has to go looking for it.
+     */
+    static void maybePromptOnLaunch(Activity a) {
+        if (a.isFinishing() || a.isDestroyed()) return;
+        long dismissed = prefs(a).getLong(KEY_PROMPT_DISMISSED, 0);
+        if (!FirstBootPromptPolicy.shouldPrompt(hasToken(a), isDone(a), dismissed,
+                System.currentTimeMillis())) return;
+        boolean macInstalled = Device.MAC.installed(a);
+        Dialogs.builder(a)
+                .setTitle(R.string.styx_first_boot_title)
+                .setMessage(macInstalled
+                        ? R.string.styx_first_boot_prompt_body_mac
+                        : R.string.styx_first_boot_prompt_body)
+                .setPositiveButton(R.string.styx_first_boot_prompt_paste,
+                        (d, w) -> prompt(a, () -> { }))
+                .setNegativeButton(R.string.styx_first_boot_prompt_later,
+                        (d, w) -> prefs(a).edit()
+                                .putLong(KEY_PROMPT_DISMISSED, System.currentTimeMillis())
+                                .apply())
+                .setOnCancelListener(d -> prefs(a).edit()
+                        .putLong(KEY_PROMPT_DISMISSED, System.currentTimeMillis())
+                        .apply())
+                .show();
     }
 
     private static String lastLogLine(File log) {

@@ -69,9 +69,14 @@ void reset_after_fork();
 // Async-signal-safe SIGSEGV hook for write-protected Shared pool texture pages.
 bool handle_pool_write_fault(int sig, int si_code, uint64_t pc, uint64_t addr);
 // Restores writability on any write-protected Shared pool pages overlapping [addr, addr + len).
+// True where a host call that failed on the range is worth one more try, so also for pages
+// another thread has restored already: a caller must bound its retries.
 bool prepare_write(uint64_t addr, uint64_t len);
 // Whether every byte in [lo, hi) lies in an active, logically writable Shared pool watch block.
 bool is_watched_writable(uint64_t lo, uint64_t hi);
+// The first byte of [lo, hi) in a page that is write-protected or about to be; hi if none is.
+// Changes nothing.
+uint64_t first_protected(uint64_t lo, uint64_t hi);
 // Invalidates GPU pool watch tracking when the guest changes protections or unmaps a range.
 void on_protect(uint64_t addr, uint64_t len, int new_prot);
 void on_unmap(uint64_t addr, uint64_t len);

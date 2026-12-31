@@ -5,19 +5,19 @@ package dev.darrenlabs.styxdesktop;
 public class UpdateSiteTest {
     public static void main(String[] args) {
         // The tag in the address a redirect gives.
-        String page = "https://github.com/DarthSandD/styx-desktop/releases/tag/";
+        String page = "https://github.com/DarrenLabs/styx-desktop/releases/tag/";
         if (!"v0.9".equals(UpdateSite.tagOf(page + "v0.9"))) throw new AssertionError();
         if (!"v0.9".equals(UpdateSite.tagOf(page + "v0.9?foo=bar#x"))) throw new AssertionError();
-        if (!"v0.9".equals(UpdateSite.tagOf("/DarthSandD/styx-desktop/releases/tag/v0.9"))) throw new AssertionError();
+        if (!"v0.9".equals(UpdateSite.tagOf("/DarrenLabs/styx-desktop/releases/tag/v0.9"))) throw new AssertionError();
         if (!"v0.10".equals(UpdateSite.tagOf(page + "v0.10/"))) throw new AssertionError();
-        for (String none : new String[] {null, "", "https://github.com/DarthSandD/styx-desktop/releases", page,
-                "https://github.com/other/styx-desktop/releases/tag/v0.9", "https://github.com/DarthSandD/styx-desktop/releases/latest"})
+        for (String none : new String[] {null, "", "https://github.com/DarrenLabs/styx-desktop/releases", page,
+                "https://github.com/other/styx-desktop/releases/tag/v0.9", "https://github.com/DarrenLabs/styx-desktop/releases/latest"})
             if (UpdateSite.tagOf(none) != null) throw new AssertionError(none);
 
         // A redirect must name this release page, not merely contain its address.
         String[] valid = {page + "a/b", page + "a/b/#notes?x=1", page + "v0.9#notes?x=1",
-                "https://GITHUB.COM/DarthSandD/styx-desktop/releases/tag/v0.9",
-                "https://github.com:443/DarthSandD/styx-desktop/releases/tag/v0.9"};
+                "https://GITHUB.COM/DarrenLabs/styx-desktop/releases/tag/v0.9",
+                "https://github.com:443/DarrenLabs/styx-desktop/releases/tag/v0.9"};
         String[] tags = {"a/b", "a/b", "v0.9", "v0.9", "v0.9"};
         for (int i = 0; i < valid.length; i++)
             if (!tags[i].equals(UpdateSite.tagOf(valid[i]))) throw new AssertionError(valid[i]);
@@ -26,14 +26,14 @@ public class UpdateSiteTest {
                 "https://example.invalid/#" + page + "v0.9",
                 "https://github.com/other/repo?next=" + page + "v0.9",
                 "//example.invalid/" + page + "v0.9",
-                "//github.com/DarthSandD/styx-desktop/releases/tag/v0.9",
-                "///DarthSandD/styx-desktop/releases/tag/v0.9",
-                "http://github.com/DarthSandD/styx-desktop/releases/tag/v0.9",
-                "https://user@github.com/DarthSandD/styx-desktop/releases/tag/v0.9",
-                "https://github.com:8443/DarthSandD/styx-desktop/releases/tag/v0.9",
-                "https://github.com.example.invalid/DarthSandD/styx-desktop/releases/tag/v0.9",
-                "https://g\u0131thub.com/DarthSandD/styx-desktop/releases/tag/v0.9",
-                "https://g\u0130thub.com:443/DarthSandD/styx-desktop/releases/tag/v0.9",
+                "//github.com/DarrenLabs/styx-desktop/releases/tag/v0.9",
+                "///DarrenLabs/styx-desktop/releases/tag/v0.9",
+                "http://github.com/DarrenLabs/styx-desktop/releases/tag/v0.9",
+                "https://user@github.com/DarrenLabs/styx-desktop/releases/tag/v0.9",
+                "https://github.com:8443/DarrenLabs/styx-desktop/releases/tag/v0.9",
+                "https://github.com.example.invalid/DarrenLabs/styx-desktop/releases/tag/v0.9",
+                "https://g\u0131thub.com/DarrenLabs/styx-desktop/releases/tag/v0.9",
+                "https://g\u0130thub.com:443/DarrenLabs/styx-desktop/releases/tag/v0.9",
                 page + "v 0.9", page + "v0.9%", page + "../v0.9",
                 page + "%2e%2e/v0.9", page + "a//b", page + "%2f", page + "/",
                 page + "v0.9%2F", page + "v0.9%2f", page + "a%2Fb",
@@ -52,7 +52,7 @@ public class UpdateSiteTest {
             throw new AssertionError();
 
         // Addresses by the workflow's naming, each an APK that can be asked for.
-        String site = "https://github.com/DarthSandD/styx-desktop/releases/";
+        String site = "https://github.com/DarrenLabs/styx-desktop/releases/";
         if (!UpdateSite.asset("v0.9").equals(site + "download/v0.9/StyxDesktop-v0.9.apk"))
             throw new AssertionError(UpdateSite.asset("v0.9"));
         if (!UpdateSite.asset(UpdateSite.BETA_TAG).equals(site + "download/beta/StyxDesktop-beta.apk"))
@@ -61,7 +61,7 @@ public class UpdateSiteTest {
         if (!UpdateSite.page("v0.9").equals(page + "v0.9") || !UpdateSite.isPage(page + "v0.9", "v0.9")
                 || UpdateSite.isPage(page + "v0.9", "v0.8") || UpdateSite.isPage(null, "v0.9"))
             throw new AssertionError();
-        if (!UpdateSite.latest().equals(site + "latest") || !UpdateSite.feed().equals("https://github.com/DarthSandD/styx-desktop/releases.atom"))
+        if (!UpdateSite.latest().equals(site + "latest") || !UpdateSite.feed().equals("https://github.com/DarrenLabs/styx-desktop/releases.atom"))
             throw new AssertionError();
         System.out.println("UpdateSite OK");
     }

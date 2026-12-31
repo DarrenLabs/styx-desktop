@@ -117,15 +117,17 @@ jobs:
                 guest=true ;;
               scripts/device.sh|guest/installer/*)
                 guest=true; host=true ;;
-              tests/host/*Test.java)
+              tests/host/*Test.java|tests/host/firmware-stubs/*)
                 android=true ;;
               tests/host/test_*.py)
+                host_py=true ;;
+              spikes/camera/test-stream.py)
                 host_py=true ;;
               tests/host/*|scripts/test-host.sh|scripts/triage-log.sh|gpu/host/*)
                 host=true ;;
               app/*|tests/android/*|scripts/check-translations.py)
                 android=true ;;
-              scripts/install-ipa.sh|scripts/ipa-preflight.py|tools/panel.py)
+              scripts/install-ipa.sh|scripts/ipa-preflight.py|tools/panel.py|tools/gen_mig_names.py|tools/gen_trap_names.py)
                 host_py=true ;;
               gpu/perf/*)
                 gpu_perf=true ;;
@@ -136,16 +138,19 @@ jobs:
             case "$f" in
               app/jni/display.c|\
               app/src/dev/darrenlabs/styxdesktop/AndroidFolder.java|\
+              app/src/dev/darrenlabs/styxdesktop/DownloadService.java|app/src/dev/darrenlabs/styxdesktop/FirmwareDownload.java|app/src/dev/darrenlabs/styxdesktop/Setup.java|app/src/dev/darrenlabs/styxdesktop/SetupActivity.kt|\
               app/src/dev/darrenlabs/styxdesktop/BluetoothCarPlay.java|app/src/dev/darrenlabs/styxdesktop/BluetoothPairing.java|\
               app/src/dev/darrenlabs/styxdesktop/BluetoothInquiry.java|app/src/dev/darrenlabs/styxdesktop/BluetoothDiscovery.java|\
               app/src/dev/darrenlabs/styxdesktop/BluetoothCarPlay.java|app/src/dev/darrenlabs/styxdesktop/BluetoothRfcomm.java|\
               app/src/dev/darrenlabs/styxdesktop/BluetoothHandoff.java|app/src/dev/darrenlabs/styxdesktop/BootWait.java|\
               app/src/dev/darrenlabs/styxdesktop/BootStats.java|app/src/dev/darrenlabs/styxdesktop/Kernel.java|\
+              app/src/dev/darrenlabs/styxdesktop/MacControls.java|\
               app/src/dev/darrenlabs/styxdesktop/CameraLink.java|app/src/dev/darrenlabs/styxdesktop/CarPlay.java|app/src/dev/darrenlabs/styxdesktop/CarPlayRoute.java|\
               app/src/dev/darrenlabs/styxdesktop/LocalSocketInput.java|app/src/dev/darrenlabs/styxdesktop/LocationLink.java|\
               app/src/dev/darrenlabs/styxdesktop/Gpu.java|app/src/dev/darrenlabs/styxdesktop/NetworkLink.java|app/src/dev/darrenlabs/styxdesktop/PanelView.java|\
               app/src/dev/darrenlabs/styxdesktop/WifiLink.java|fw/isa_census.py|gpu/host/*|guest/dns/idroid-dns.c|kernel/*|\
               app/src/dev/darrenlabs/styxdesktop/MainActivity.java|\
+              app/src/dev/darrenlabs/styxdesktop/SendToAndroid.java|\
               tests/host/queuewaiterstest.cpp|tests/host/surfacewritestest.cpp)
                 host_py=true ;;
             esac
@@ -208,7 +213,9 @@ jobs:
             app/src/dev/darrenlabs/styxdesktop/PhoneDisplay.java tests/android/PhoneDisplayTest.java \
             app/src/dev/darrenlabs/styxdesktop/DeviceTier.java tests/android/DeviceTierTest.java \
             app/src/dev/darrenlabs/styxdesktop/AudioCatchUp.java tests/android/AudioCatchUpTest.java \
+            app/src/dev/darrenlabs/styxdesktop/DesktopShape.java tests/android/DesktopShapeTest.java \
             app/src/dev/darrenlabs/styxdesktop/AudioIdlePolicy.java app/tests/AudioIdlePolicyTest.java \
+            app/src/dev/darrenlabs/styxdesktop/AudioReconnectPolicy.java tests/android/AudioReconnectPolicyTest.java \
             app/src/dev/darrenlabs/styxdesktop/AlarmPair.java app/tests/AlarmPairTest.java \
             app/src/dev/darrenlabs/styxdesktop/CountdownPair.java app/tests/CountdownPairTest.java \
             app/src/dev/darrenlabs/styxdesktop/StopwatchPair.java app/tests/StopwatchPairTest.java \
@@ -226,6 +233,7 @@ jobs:
             app/src/dev/darrenlabs/styxdesktop/MacKeyMap.java tests/android/MacKeyMapTest.java \
             tests/host/MacKeyMapCharTest.java \
             app/src/dev/darrenlabs/styxdesktop/ExternalTrackpad.java tests/android/ExternalTrackpadTest.java \
+            app/src/dev/darrenlabs/styxdesktop/ExternalTouch.java tests/android/ExternalTouchTest.java \
             app/src/dev/darrenlabs/styxdesktop/AvcProtocol.java tests/android/AvcProtocolTest.java \
             app/src/dev/darrenlabs/styxdesktop/BluetoothDiscovery.java tests/android/BluetoothDiscoveryTest.java \
             app/src/dev/darrenlabs/styxdesktop/BluetoothAttributes.java tests/android/BluetoothAttributesTest.java \
@@ -238,7 +246,7 @@ jobs:
             app/src/dev/darrenlabs/styxdesktop/FirmwareConnections.java tests/host/FirmwareConnectionsTest.java \
             app/src/dev/darrenlabs/styxdesktop/IpaPayload.java app/src/dev/darrenlabs/styxdesktop/IpaSpace.java \
             tests/host/IpaSpaceTest.java tests/host/IpaPayloadTest.java \
-            app/src/dev/darrenlabs/styxdesktop/InstallJobs.java tests/host/InstallJobsTest.java \
+            app/src/dev/darrenlabs/styxdesktop/InstallJobs.java tests/host/InstallJobsTest.java tests/host/IpaPathContainmentTest.java \
             app/src/dev/darrenlabs/styxdesktop/GamepadRumble.java tests/host/GamepadRumbleTest.java \
             app/src/dev/darrenlabs/styxdesktop/GamepadTouch.java tests/host/GamepadTouchTest.java \
             app/src/dev/darrenlabs/styxdesktop/MotionAxes.java tests/host/MotionAxesTest.java \
@@ -248,6 +256,7 @@ jobs:
             app/src/dev/darrenlabs/styxdesktop/PanelOutbox.java tests/host/PanelOutboxTest.java \
             app/src/dev/darrenlabs/styxdesktop/PanelOutput.java tests/host/PanelOutputTest.java \
             app/src/dev/darrenlabs/styxdesktop/VolumeKeys.java tests/android/VolumeKeysTest.java \
+            app/src/dev/darrenlabs/styxdesktop/VolumeSync.java tests/android/VolumeSyncTest.java \
             app/src/dev/darrenlabs/styxdesktop/RimTouch.java tests/android/RimTouchTest.java \
             app/src/dev/darrenlabs/styxdesktop/TouchSlots.java tests/android/TouchSlotsTest.java \
             app/src/dev/darrenlabs/styxdesktop/VisionPointer.java tests/android/VisionPointerTest.java \
@@ -279,14 +288,14 @@ jobs:
             app/src/dev/darrenlabs/styxdesktop/LockScreen.java tests/android/LockScreenTest.java \
             app/src/dev/darrenlabs/styxdesktop/ColorTransformState.java tests/android/ColorTransformStateTest.java \
             app/src/dev/darrenlabs/styxdesktop/CellularMapping.java tests/android/CellularMappingTest.java
-          for cls in PackageBootstrapTest PackageDownloadTest PhoneDisplayTest DeviceTierTest AudioCatchUpTest PosterCacheTest IconCacheTest MacDesktopTest ScrollPacingTest TouchpadScrollTest MacKeyMapTest \
-                     AudioIdlePolicyTest AlarmPairTest CountdownPairTest StopwatchPairTest FirstBootPromptPolicyTest \
-                     ExternalTrackpadTest AvcProtocolTest BluetoothDiscoveryTest BluetoothAttributesTest \
+          for cls in PackageBootstrapTest PackageDownloadTest PhoneDisplayTest DeviceTierTest AudioCatchUpTest DesktopShapeTest PosterCacheTest IconCacheTest MacDesktopTest ScrollPacingTest TouchpadScrollTest MacKeyMapTest \
+                     AudioIdlePolicyTest AudioReconnectPolicyTest AlarmPairTest CountdownPairTest StopwatchPairTest FirstBootPromptPolicyTest \
+                     ExternalTrackpadTest ExternalTouchTest AvcProtocolTest BluetoothDiscoveryTest BluetoothAttributesTest \
                      BluetoothSinkTest BluetoothHandoffTest TorchLinkTest FirmwareChunkLogTest \
                      FirmwareConnectionsTest IpaSpaceTest IpaPayloadTest \
                      GamepadRumbleTest GamepadTouchTest \
-                     InstallJobsTest MotionAxesTest LocationProvidersTest BundleAssetsTest FirmwareRangeTest PanelOutboxTest PanelOutputTest \
-                     VolumeKeysTest RimTouchTest TouchSlotsTest VisionPointerTest OrientationLockSyncTest IosFileTreeTest SendToAndroidStateTest FirmwareStagingTest \
+                     InstallJobsTest IpaPathContainmentTest MotionAxesTest LocationProvidersTest BundleAssetsTest FirmwareRangeTest PanelOutboxTest PanelOutputTest \
+                     VolumeKeysTest VolumeSyncTest RimTouchTest TouchSlotsTest VisionPointerTest OrientationLockSyncTest IosFileTreeTest SendToAndroidStateTest FirmwareStagingTest \
                      AppCrashesTest \
                      CameraSelectionTest CameraLensGeometryTest CameraFlashTest \
                      PenStateTest \
@@ -301,6 +310,22 @@ jobs:
             app/src/dev/darrenlabs/styxdesktop/AirDropProvider.java app/src/dev/darrenlabs/styxdesktop/GuestAirDrop.java \
             tests/host/AirDropProviderTest.java
           java -cp build/host/airdrop-classes dev.darrenlabs.styxdesktop.AirDropProviderTest
+          mkdir -p build/host/firmware-classes
+          javac --release 8 -encoding UTF-8 -Xlint:-options -nowarn -d build/host/firmware-classes \
+            $(find tests/host/firmware-stubs -name '*.java') \
+            app/src/dev/darrenlabs/styxdesktop/FirmwareInstall.java app/src/dev/darrenlabs/styxdesktop/FirmwareStaging.java \
+            tests/host/FirmwareInstallTest.java
+          java -cp build/host/firmware-classes dev.darrenlabs.styxdesktop.FirmwareInstallTest
+          # The two native clock links' wire, against a peer that only replays a reply.
+          mkdir -p build/host/clock-classes
+          javac --release 8 -encoding UTF-8 -Xlint:-options -nowarn -d build/host/clock-classes \
+            $(find tests/host/clock-stubs -name '*.java') \
+            app/src/dev/darrenlabs/styxdesktop/ClockLink.java app/src/dev/darrenlabs/styxdesktop/NativeCountdown.java \
+            app/src/dev/darrenlabs/styxdesktop/NativeStopwatch.java app/src/dev/darrenlabs/styxdesktop/NativeAlarms.java \
+            app/src/dev/darrenlabs/styxdesktop/CountdownPair.java app/src/dev/darrenlabs/styxdesktop/StopwatchPair.java \
+            app/src/dev/darrenlabs/styxdesktop/AlarmPair.java \
+            tests/host/NativeClockProtocolTest.java
+          java -cp build/host/clock-classes dev.darrenlabs.styxdesktop.NativeClockProtocolTest
           ANDROID_JAR="$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -1)"
           mkdir -p build/host/hidden-classes
           javac --release 8 -encoding UTF-8 -Xlint:-options -cp "$ANDROID_JAR" -d build/host/hidden-classes \

@@ -114,6 +114,8 @@ PANEL_STUBS = {
         public static void wrap(java.util.List<String> args) {}
     """,
     "Setup": "public static long freeStorage(android.content.Context c) { return 0; }",
+    # Styx Desktop: GuestFiles hands the Claude Code setup file to the guest.
+    "StyxFirstBoot": "public static boolean writeSetupFile(android.content.Context c) { return false; }",
 }
 
 DRIVER = """package dev.darrenlabs.styxdesktop;

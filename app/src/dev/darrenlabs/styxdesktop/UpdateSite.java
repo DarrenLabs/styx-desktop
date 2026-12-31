@@ -11,7 +11,7 @@ import java.net.URISyntaxException;
  * on a JVM.
  */
 final class UpdateSite {
-    static final String REPO = "DarthSandD/styx-desktop";
+    static final String REPO = "DarrenLabs/styx-desktop";
     static final String BETA_TAG = "beta";  // the pre-release apk.yml keeps at the latest beta build
     private static final String SITE = "https://github.com/" + REPO;
 
@@ -42,7 +42,7 @@ final class UpdateSite {
 
     /**
      * The tag in the address of one of this project's release pages, as a redirect gives it
-     * ("https://github.com/DarthSandD/styx-desktop/releases/tag/v0.9", or the same from its
+     * ("https://github.com/DarrenLabs/styx-desktop/releases/tag/v0.9", or the same from its
      * slash): "v0.9".
      * Null where the address is not one.
      */

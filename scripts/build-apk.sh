@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# Builds the Android app (app/) into build/apk/idroid.apk. The app's own code and resources are
+# Builds the Android app (app/) into build/apk/styx-desktop.apk. The app's own code and resources are
 # Gradle's (app/build.gradle.kts); this first prepares what the package carries beside them, in
 # build/apk/lib and build/apk/assets: ikernel (build/android/ikernel, scripts/build.sh) and the
 # other programs as native libraries, the one place in a package an app may execute a file
@@ -261,6 +261,6 @@ for dex in "$O"/dex/classes*.dex; do
     exit 1
   fi
 done
-cp "$APK" "$O/idroid.apk"
-ls -l "$O/idroid.apk"
+cp "$APK" "$O/styx-desktop.apk"
+ls -l "$O/styx-desktop.apk"
 echo "build-apk.sh: version $VERSION_NAME ($VERSION_CODE)"

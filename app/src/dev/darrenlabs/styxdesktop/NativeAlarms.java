@@ -4,7 +4,6 @@ package dev.darrenlabs.styxdesktop;
 import android.content.Context;
 import dev.darrenlabs.styxdesktop.AlarmPair.Change;
 import dev.darrenlabs.styxdesktop.AlarmPair.Row;
-import java.io.DataInputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -37,7 +36,7 @@ final class NativeAlarms extends ClockLink {
             b.putLong(change.desired == null ? 0 : change.desired.value);
         }
         socket.getOutputStream().write(b.array(), 0, 80);
-        new DataInputStream(socket.getInputStream()).readFully(b.array());
+        readFully(socket, b.array(), TIMEOUT_MS);
         b.rewind();
         if (b.getLong() != MAGIC) throw new IOException("Unexpected alarm reply");
         long count = b.getLong();

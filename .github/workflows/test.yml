@@ -230,6 +230,7 @@ jobs:
             app/src/dev/darrenlabs/styxdesktop/MacDesktop.java tests/android/MacDesktopTest.java \
             app/src/dev/darrenlabs/styxdesktop/ScrollPacing.java tests/android/ScrollPacingTest.java \
             app/src/dev/darrenlabs/styxdesktop/TouchpadScroll.java tests/android/TouchpadScrollTest.java \
+            app/src/dev/darrenlabs/styxdesktop/PointerTouchpad.java tests/android/PointerTouchpadTest.java \
             app/src/dev/darrenlabs/styxdesktop/PenState.java tests/android/PenStateTest.java \
             app/src/dev/darrenlabs/styxdesktop/FolderStream.java tests/android/AndroidFolderStreamTest.java \
             app/src/dev/darrenlabs/styxdesktop/MacKeyMap.java tests/android/MacKeyMapTest.java \
@@ -291,7 +292,7 @@ jobs:
             app/src/dev/darrenlabs/styxdesktop/LockScreen.java tests/android/LockScreenTest.java \
             app/src/dev/darrenlabs/styxdesktop/ColorTransformState.java tests/android/ColorTransformStateTest.java \
             app/src/dev/darrenlabs/styxdesktop/CellularMapping.java tests/android/CellularMappingTest.java
-          for cls in PackageBootstrapTest PackageDownloadTest PhoneDisplayTest DeviceTierTest AudioCatchUpTest DesktopShapeTest PosterCacheTest IconCacheTest ByteSizeTest MacDesktopTest ScrollPacingTest TouchpadScrollTest MacKeyMapTest \
+          for cls in PackageBootstrapTest PackageDownloadTest PhoneDisplayTest DeviceTierTest AudioCatchUpTest DesktopShapeTest PosterCacheTest IconCacheTest ByteSizeTest MacDesktopTest ScrollPacingTest TouchpadScrollTest PointerTouchpadTest MacKeyMapTest \
                      AudioIdlePolicyTest AudioReconnectPolicyTest AlarmPairTest CountdownPairTest StopwatchPairTest FirstBootPromptPolicyTest \
                      ExternalTrackpadTest ExternalTouchTest AvcProtocolTest BluetoothDiscoveryTest BluetoothAttributesTest \
                      BluetoothSinkTest BluetoothHandoffTest TorchLinkTest FirmwareChunkLogTest \
